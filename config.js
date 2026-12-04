@@ -61,6 +61,7 @@ window.INVITE = {
   // Chỉ người có tên trong danh sách này mới hiện tên trên vé; ai tự sửa link thành tên khác chỉ thấy "bạn".
   // KHÔNG gõ tay: mở tao-link.html → Tạo link → Copy khối "guests" → thay cả đoạn guests: [...] dưới đây.
   guests: [
+    "15sct1fmuv8",
   ],
 
   // Danh đề cuối phim
@@ -72,7 +73,20 @@ window.INVITE = {
   ],
 
   // Nhạc nền: bỏ file mp3 vào thư mục /music rồi điền, vd "music/theme.mp3"
-  music: "",
+  // Đang dùng: "Lasting Hope" – Kevin MacLeod, giấy phép CC BY 4.0 (miễn phí, chỉ cần ghi tên tác giả)
+  music: "music/lasting-hope.mp3",
+
+  // Dòng chữ nhỏ cuối trang ghi tên tác giả nhạc. Giấy phép CC BY 4.0 của bài này BẮT BUỘC có dòng này.
+  // Đổi sang nhạc không cần ghi tên (vd từ Pixabay) thì để "".
+  musicCredit: "Nhạc: “Lasting Hope” – Kevin MacLeod (incompetech.com) · CC BY 4.0",
+
+  // Lúc nhạc bắt đầu (to dần lên rồi phát tiếp tới hết trang):
+  //   "gallery" = khi khách cuộn tới phần "Hậu trường"
+  //   "opening" = ngay sau tiếng "boom" mở màn
+  musicStart: "gallery",
+
+  // Tiếng máy chiếu phim + "boom" khi bấm ▶ Bắt đầu (false = tắt)
+  soundEffects: true,
 
   /* ---------------------------------------------------------
      ẢNH — theo thứ tự xuất hiện trên trang (từ trên xuống)

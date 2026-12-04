@@ -139,23 +139,28 @@
   $("#mapFrame").src = `https://www.google.com/maps?q=${q}&output=embed`;
   if (!C.event.dressCode) $("#dressBlock").remove();
 
-  /* ---------- Gallery ---------- */
+  /* ---------- Gallery: endless auto-scrolling filmstrip ---------- */
   const strip = $("#filmstrip");
   const shots = C.gallery || [];
   if (!shots.length) $(".gallery").remove();
-  shots.forEach((src, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", `Xem ảnh ${i + 1}`);
-    b.innerHTML = `<img src="${src}" alt="Ảnh kỷ yếu ${i + 1}" loading="lazy" />`;
-    b.addEventListener("click", () => { if (!dragged) openLb(i); });
-    strip.appendChild(b);
-  });
+  // Two copies of the photos: when the first copy has scrolled past, jump back by
+  // exactly one copy's width, which looks identical, so the loop has no visible seam.
+  for (let copy = 0; copy < 2; copy++) {
+    shots.forEach((src, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      if (copy) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+      else b.setAttribute("aria-label", `Xem ảnh ${i + 1}`);
+      b.innerHTML = `<img src="${src}" alt="${copy ? "" : `Ảnh kỷ yếu ${i + 1}`}" loading="lazy" />`;
+      b.addEventListener("click", () => { if (!dragged) openLb(i); });
+      strip.appendChild(b);
+    });
+  }
 
   // drag-to-scroll with mouse
   let down = false, startX = 0, startScroll = 0, dragged = false;
-  strip.addEventListener("mousedown", (e) => { down = true; dragged = false; startX = e.pageX; startScroll = strip.scrollLeft; strip.style.scrollSnapType = "none"; });
-  window.addEventListener("mouseup", () => { if (down) { down = false; strip.style.scrollSnapType = ""; } });
+  strip.addEventListener("mousedown", (e) => { down = true; dragged = false; startX = e.pageX; startScroll = strip.scrollLeft; });
+  window.addEventListener("mouseup", () => { down = false; });
   strip.addEventListener("mousemove", (e) => {
     if (!down) return;
     const dx = e.pageX - startX;
@@ -163,6 +168,44 @@
     strip.scrollLeft = startScroll - dx;
   });
   strip.addEventListener("dragstart", (e) => e.preventDefault());
+
+  // auto-scroll
+  const STRIP_SPEED = 45; // px per second
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let stripPos = 0, lastFrame = 0, holdUntil = 0, stripOnScreen = false, hovering = false, touching = false;
+  const holdFor = (ms) => { holdUntil = performance.now() + ms; };
+  strip.addEventListener("mouseenter", () => { hovering = true; });
+  strip.addEventListener("mouseleave", () => { hovering = false; });
+  strip.addEventListener("touchstart", () => { touching = true; }, { passive: true });
+  // resumes at once on release (after any fling has settled, see stripFrame)
+  strip.addEventListener("touchend", () => { touching = false; }, { passive: true });
+  strip.addEventListener("wheel", () => holdFor(250), { passive: true });
+  new IntersectionObserver(([en]) => { stripOnScreen = en.isIntersecting; }).observe(strip);
+
+  function stripFrame(now) {
+    const dt = lastFrame ? Math.min(now - lastFrame, 100) / 1000 : 0;
+    lastFrame = now;
+    const loopW = shots.length ? strip.children[shots.length].offsetLeft - strip.children[0].offsetLeft : 0;
+    const running = stripOnScreen && !reduceMotion && !hovering && !touching && !down
+                    && $("#lightbox").hidden && now > holdUntil;
+    if (running && loopW > 0 && Math.abs(strip.scrollLeft - stripPos) > 3) {
+      // moved by something other than us (trackpad, scrollbar, keyboard): follow it and pause
+      stripPos = strip.scrollLeft;
+      holdFor(250); // still moving (fling, trackpad) → wait until it settles
+    } else if (running && loopW > 0) {
+      stripPos += STRIP_SPEED * dt;            // keep our own float: scrollLeft may round
+      if (stripPos >= loopW) stripPos -= loopW;
+      strip.scrollLeft = stripPos;
+    } else {
+      stripPos = strip.scrollLeft;             // follow the guest's own scrolling
+      if (loopW > 0 && !touching && !down) {   // keep manual scrolling endless too
+        if (stripPos >= loopW) strip.scrollLeft = stripPos -= loopW;
+        else if (stripPos <= 0 && now > holdUntil) strip.scrollLeft = stripPos += loopW;
+      }
+    }
+    requestAnimationFrame(stripFrame);
+  }
+  if (shots.length) requestAnimationFrame(stripFrame);
 
   // lightbox
   const lb = $("#lightbox"), lbImg = $("#lbImg");
@@ -210,24 +253,109 @@
   }, { threshold: 0.18 });
   $$(".reveal, .scene, .ending").forEach((el) => io.observe(el));
 
-  /* ---------- Music ---------- */
+  /* ---------- Sound: effects + background music ---------- */
   const bgm = $("#bgm"), soundBtn = $("#soundBtn");
-  if (C.music) {
-    bgm.src = C.music;
-    bgm.volume = 0.55;
-    soundBtn.addEventListener("click", () => {
-      if (bgm.paused) { bgm.play().catch(() => {}); soundBtn.classList.remove("off"); }
-      else { bgm.pause(); soundBtn.classList.add("off"); }
-    });
+  const SFX = window.SFX;
+  const useSfx = C.soundEffects !== false && SFX && SFX.supported;
+  const MUSIC_VOL = 0.5;
+  const MUSIC_AT_GALLERY = C.musicStart !== "opening"; // default: music starts at the "Hậu trường" strip
+  let muted = false, musicWanted = false, fadeId = 0;
+  if (C.music) { bgm.src = C.music; bgm.volume = 0; }
+
+  // Must run inside the ▶ click: iPhones only let audio play later if it was started by a tap.
+  function unlockMusic() {
+    if (!C.music) return;
+    bgm.muted = true;
+    bgm.play().then(() => { if (!musicWanted) bgm.pause(); bgm.muted = false; })
+              .catch(() => { bgm.muted = false; });
+  }
+
+  // Fade music in (on = true) or fade it out and pause (on = false).
+  // A newer fade cancels an older one; pausing keeps the position, so it resumes mid-song.
+  function setMusic(on, ms) {
+    musicWanted = on;
+    if (!C.music) return;
+    const id = ++fadeId;
+    if (on) {
+      if (muted) return;
+      bgm.muted = false;
+      if (bgm.paused) bgm.play().catch(() => {});
+    } else if (bgm.paused) return;
+    const from = bgm.volume, to = on ? MUSIC_VOL : 0, t0 = performance.now();
+    (function step(now) {
+      if (id !== fadeId) return;
+      const k = Math.min(1, (now - t0) / ms);
+      const e = on ? k * k : 1 - (1 - k) * (1 - k); // gentle swell in, soft tail out
+      bgm.volume = Math.min(1, Math.max(0, from + (to - from) * e));
+      if (k < 1) requestAnimationFrame(step);
+      else if (!on) bgm.pause();
+    })(t0);
+  }
+  const fadeInMusic = (ms = 4000) => setMusic(true, ms);
+
+  soundBtn.addEventListener("click", () => {
+    muted = !muted;
+    soundBtn.classList.toggle("off", muted);
+    if (useSfx) SFX.setMuted(muted);
+    if (C.music && musicWanted) {              // only where music is meant to be playing
+      if (muted) { fadeId++; bgm.pause(); }
+      else { bgm.volume = 0; setMusic(true, 1000); }
+    }
+  });
+
+  // Music zone = from the "Hậu trường" strip down to the footer.
+  // Scroll into it → music swells in; scroll back up above it → music fades out and stops.
+  const galleryEl = $(".gallery");
+  if (C.music && MUSIC_AT_GALLERY && galleryEl) {
+    let ticking = false;
+    const checkZone = () => {
+      ticking = false;
+      if ($("#opening")) return;
+      const inZone = galleryEl.getBoundingClientRect().top < innerHeight * 0.7; // reached it, or below it
+      if (inZone !== musicWanted) setMusic(inZone, inZone ? 2500 : 1500);
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(checkZone); } }, { passive: true });
   }
 
   /* ---------- Opening ---------- */
-  const opening = $("#opening");
-  $("#playBtn").addEventListener("click", () => {
+  // Press ▶ → projector rolls → each line appears with its own sound → riser → BOOM as the bars open → music
+  const opening = $("#opening"), playBtn = $("#playBtn"), gate = $("#gate");
+
+  // [ms after pressing ▶, line to show, sound to play]
+  const SCRIPT = [
+    [700,  ".ol-1", "whoosh"],  // "Một bộ phim về"
+    [1500, ".ol-2", "hit"],     // tên bạn
+    [3100, ".ol-3", "whoosh"],  // "Dành riêng cho"
+    [3800, ".ol-4", "chime"],   // tên khách mời
+  ];
+  const RISER_AT = 5000, CURTAIN_AT = 5700;
+
+  function openCurtain() {
+    opening.classList.remove("rolling");
     opening.classList.add("done");
     document.body.classList.remove("locked");
     window.scrollTo(0, 0);
-    if (C.music) { bgm.play().catch(() => {}); soundBtn.hidden = false; }
+    if (useSfx) SFX.boom();
+    if (!MUSIC_AT_GALLERY) setTimeout(() => fadeInMusic(), useSfx ? 900 : 0);
+    if (C.music || useSfx) soundBtn.hidden = false;
     setTimeout(() => opening.remove(), 2000);
-  });
+  }
+
+  playBtn.addEventListener("click", () => {
+    playBtn.disabled = true;
+    unlockMusic();
+    gate.classList.add("gone");
+    setTimeout(() => gate.remove(), 600); // gone from the page once it has faded out
+    if (useSfx) {
+      SFX.init();
+      SFX.projector(CURTAIN_AT / 1000 + 0.8, 0.55); // quieter bed under the text sounds
+      opening.classList.add("rolling");
+    }
+    SCRIPT.forEach(([at, sel, sound]) => setTimeout(() => {
+      $(sel, opening).classList.add("show");
+      if (useSfx) SFX[sound]();
+    }, at));
+    if (useSfx) setTimeout(() => SFX.riser(0.7), RISER_AT);
+    setTimeout(openCurtain, CURTAIN_AT);
+  }, { once: true });
 })();

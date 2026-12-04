@@ -10,6 +10,7 @@ Trang web tĩnh (HTML/CSS/JS), không cần cài đặt gì.
 | `index.html` | Trang thiệp |
 | `tao-link.html` | Trang tạo link mời riêng cho từng người (chỉ bạn dùng) |
 | `khach-moi.js` | Mã hóa tên khách mời (không cần sửa) |
+| `am-thanh.js` | Tiếng máy chiếu + "boom" lúc mở màn (không cần sửa) |
 | `images/` | Ảnh đã nén cho web (ảnh gốc không bị đụng tới) |
 
 ## Xem thử trên máy
@@ -46,10 +47,40 @@ danh sách thì link của người đó sẽ không còn hiện tên.
 
 **Đổi cách gọi một người** (vd "Lan" → "Cô Lan"): đó là một tên mới với một link mới. Link cũ sẽ không hiện tên nữa.
 
-## Thêm nhạc nền
+## Âm thanh
 
-Bỏ file mp3 vào thư mục `music/` và sửa `music: "music/ten-file.mp3"` trong `config.js`.
-Nhạc bắt đầu phát khi khách bấm nút ▶ Bắt đầu.
+Mở trang ra chỉ thấy nút **▶ Bắt đầu** (trình duyệt bắt khách bấm một lần thì mới cho phát tiếng).
+Khi khách bấm:
+
+| Giây | Chữ hiện ra | Âm thanh |
+|---|---|---|
+| 0 | | Máy chiếu phim chạy rè rè (suốt đoạn mở đầu, màn hình chập chờn) |
+| 0.7 | "Một bộ phim về" | *vút* nhẹ |
+| 1.5 | **Tên bạn** | *đập* trầm + ngân kim loại |
+| 3.1 | "Dành riêng cho" | *vút* nhẹ |
+| 3.8 | **Tên khách mời** | *chuông* ấm hai nốt |
+| 5.0 | | Gió rít dâng lên |
+| 5.7 | Hai thanh đen mở ra | **BOOM** |
+
+**Nhạc nền** (nếu có) chỉ phát **từ phần "Hậu trường" trở xuống** (Hậu trường → cảnh kết → footer):
+- Cuộn tới Hậu trường: nhạc to dần lên
+- Cuộn ngược lên trên Hậu trường: nhạc nhỏ dần rồi tắt
+- Cuộn xuống lại: nhạc phát tiếp từ chỗ đang dở
+Muốn nhạc phát ngay sau tiếng boom thì đặt `musicStart: "opening"` trong `config.js`.
+
+Muốn đổi nhịp thì sửa bảng `SCRIPT` ở phần *Opening* trong `script.js`.
+Mọi tiếng được tạo bằng code trong `am-thanh.js`: không cần file, không lo bản quyền.
+Muốn tắt thì đặt `soundEffects: false` trong `config.js`.
+
+**Nhạc đang dùng:** `music/lasting-hope.mp3`, bài *"Lasting Hope"* của Kevin MacLeod (incompetech.com),
+giấy phép **CC BY 4.0**: miễn phí, chỉ cần ghi tên tác giả (dòng chữ nhỏ cuối trang, `musicCredit` trong `config.js`, đừng xóa).
+
+**Đổi nhạc khác:** bỏ file mp3 vào thư mục `music/`, sửa `music: "music/ten-file.mp3"` trong `config.js`,
+và sửa `musicCredit` cho đúng bài mới (nhạc không cần ghi tên thì để `""`).
+Nên dùng file dưới khoảng 3MB. Nhạc miễn phí bản quyền: Pixabay Music, YouTube Audio Library.
+
+Khách có thể bật/tắt toàn bộ âm thanh bằng nút ♪ ở góc phải dưới.
+Trên iPhone, nếu đang gạt sang chế độ im lặng thì sẽ không có tiếng (trang vẫn xem bình thường).
 
 ## Ảnh nào nằm ở đâu
 
