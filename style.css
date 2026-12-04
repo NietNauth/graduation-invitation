@@ -74,11 +74,34 @@ a { color: inherit; }
   animation: scan .5s linear infinite;
 }
 @keyframes flicker { 0% { opacity: 1; } 50% { opacity: .72; } 100% { opacity: .92; } }
+
+/* reel: photos flash one after another behind the text, dimmed so the text stays readable.
+   It sits between the black bars so nothing is hidden behind them. Each photo is shown whole
+   (contain) over a blurred, darkened copy of itself when filling the screen would crop it too much. */
+.reel { position: absolute; inset: 12vh 0; overflow: hidden; pointer-events: none; }
+.reel .frame { position: absolute; inset: 0; opacity: 0; background: center / cover no-repeat; }
+.reel .frame::before { content: ""; position: absolute; inset: -40px; background: inherit; filter: blur(26px) brightness(.7); }
+.reel .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel .frame.whole img { object-fit: contain; }
+.reel .frame.on { opacity: .8; animation: reelIn .4s ease-out both; }
+.reel::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(10, 10, 11, .5) 0%, rgba(10, 10, 11, .62) 45%, rgba(10, 10, 11, .85) 100%);
+  transition: background .4s;
+}
+/* last moments before the BOOM: brighter, faster cuts */
+.opening.reel-peak .reel .frame.on { opacity: 1; }
+.opening.reel-peak .reel::after { background: radial-gradient(ellipse at center, rgba(10, 10, 11, .35) 0%, rgba(10, 10, 11, .45) 45%, rgba(10, 10, 11, .75) 100%); }
+@keyframes reelIn {
+  from { transform: scale(1.08); filter: brightness(1.9) contrast(1.15); }
+  to   { transform: scale(1); filter: none; }
+}
 @keyframes scan { from { background-position: 0 -60%; } to { background-position: 0 160%; } }
 .play:disabled { cursor: default; }
 .play:disabled .play-icon { animation: none; }
 
-.opening-lines { grid-area: 1 / 1; padding: 0 1.5rem; position: relative; z-index: 1; } /* above the black bars */
+.opening-lines { grid-area: 1 / 1; padding: 0 1.5rem; position: relative; z-index: 1; /* above the black bars */
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .9), 0 0 40px rgba(0, 0, 0, .7); } /* readable over the flashing photos */
 /* lines stay hidden until script.js adds .show, in time with their sound */
 .ol { opacity: 0; }
 .ol.show { animation: fadeUp 1.2s var(--ease) forwards; }
@@ -145,6 +168,7 @@ a { color: inherit; }
   font-family: var(--display); font-weight: 400; text-transform: uppercase;
   font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 1.22; letter-spacing: .02em;
   padding-top: .38em; /* room for stacked Vietnamese diacritics (Ả, Ờ, Ồ…) */
+  text-wrap: balance; /* xuống dòng đều: "CHẠM TỚI / BẦU TRỜI" thay vì để một chữ lẻ */
 }
 .subtitle {
   font-family: var(--sans); font-weight: 400; font-size: clamp(1rem, 2.4vw, 1.2rem);
@@ -207,6 +231,14 @@ a { color: inherit; }
 #ch-2 { align-items: flex-end; }
 #ch-2::after { background: linear-gradient(0deg, rgba(10, 10, 11, .85) 0%, transparent 55%); }
 #ch-1 .scene-img img { object-position: 62% 50%; }
+/* Chữ nằm bên phải (dùng khi người trong ảnh ở bên trái) */
+.scene-text.right { margin-left: auto; text-align: right; }
+.scene-text.right .subtitle { margin-left: auto; }
+#ch-0::after {
+  background: linear-gradient(270deg, rgba(10, 10, 11, .78) 0%, rgba(10, 10, 11, .25) 55%, transparent 100%),
+              linear-gradient(0deg, rgba(10, 10, 11, .7) 0%, transparent 45%);
+}
+#ch-0 .scene-img img { object-position: 50% 12%; }
 
 /* ---------- Countdown ---------- */
 .countdown {
@@ -324,7 +356,14 @@ a { color: inherit; }
   position: fixed; inset: 0; z-index: 85; background: rgba(0, 0, 0, .95);
   display: grid; place-items: center; padding: 3rem 1rem;
 }
-.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* Giới hạn theo màn hình (max-height: 100% không có tác dụng trong grid) — chừa chỗ cho nút ‹ › và ✕ */
+.lightbox img {
+  max-width: calc(100vw - 8rem); max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem);
+  width: auto; height: auto; object-fit: contain;
+}
+@media (max-width: 700px) {
+  .lightbox img { max-width: calc(100vw - 2rem); max-height: calc(100dvh - 8rem); }
+}
 .lb-close, .lb-nav { position: absolute; background: none; border: 0; color: var(--ivory); cursor: pointer; font-size: 2rem; padding: 1rem; }
 .lb-close { top: .5rem; right: .8rem; font-size: 1.5rem; }
 .lb-nav.prev { left: .3rem; } .lb-nav.next { right: .3rem; }
@@ -381,8 +420,10 @@ footer { text-align: center; padding: 5rem 1.5rem 6rem; }
   .scene .scene-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--black) 0%, transparent 35%); }
   .scene::after, #ch-2::after { display: none; }
   .scene-text { margin-top: -3.5rem; z-index: 1; }
-  #ch-0 .scene-img img { object-position: 50% 50%; }
-  #ch-1 .scene-img img { object-position: 58% 50%; }
+  .scene-text.right { margin-left: 0; text-align: left; }
+  .scene-text.right .subtitle { margin-left: 0; }
+  #ch-0 .scene-img img { object-position: 22% 50%; }
+  #ch-1 .scene-img img { object-position: 50% 50%; }
   #ch-2 .scene-img img { object-position: 48% 50%; }
 
   .countdown { grid-template-columns: 1fr; text-align: center; }

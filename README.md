@@ -54,12 +54,12 @@ Khi khách bấm:
 
 | Giây | Chữ hiện ra | Âm thanh |
 |---|---|---|
-| 0 | | Máy chiếu phim chạy rè rè (suốt đoạn mở đầu, màn hình chập chờn) |
+| 0 | Ảnh bắt đầu chớp nhanh phía sau chữ (mờ, tối) | Máy chiếu phim chạy rè rè (suốt đoạn mở đầu, màn hình chập chờn) |
 | 0.7 | "Một bộ phim về" | *vút* nhẹ |
 | 1.5 | **Tên bạn** | *đập* trầm + ngân kim loại |
 | 3.1 | "Dành riêng cho" | *vút* nhẹ |
 | 3.8 | **Tên khách mời** | *chuông* ấm hai nốt |
-| 5.0 | | Gió rít dâng lên |
+| 5.0 | Ảnh sáng hơn, chớp dồn dập | Gió rít dâng lên |
 | 5.7 | Hai thanh đen mở ra | **BOOM** |
 
 **Nhạc nền** (nếu có) chỉ phát **từ phần "Hậu trường" trở xuống** (Hậu trường → cảnh kết → footer):
@@ -69,14 +69,20 @@ Khi khách bấm:
 Muốn nhạc phát ngay sau tiếng boom thì đặt `musicStart: "opening"` trong `config.js`.
 
 Muốn đổi nhịp thì sửa bảng `SCRIPT` ở phần *Opening* trong `script.js`.
+
+**Ảnh chớp nhanh lúc mở màn:** danh sách `openingReel` trong `config.js`, ảnh nằm trong `images/mo-man/`
+(bản nhỏ ~1000px, ~30KB để tải kịp trong lúc khách còn ở nút ▶; ảnh nào chưa tải xong sẽ được bỏ qua).
+Muốn đổi ảnh: nén ảnh mới cỡ tương tự, bỏ vào `images/mo-man/` rồi sửa danh sách. Để `openingReel: []` thì tắt.
+Máy bật chế độ "giảm chuyển động" sẽ không chớp ảnh.
 Mọi tiếng được tạo bằng code trong `am-thanh.js`: không cần file, không lo bản quyền.
 Muốn tắt thì đặt `soundEffects: false` trong `config.js`.
 
 **Nhạc đang dùng:** `music/lasting-hope.mp3`, bài *"Lasting Hope"* của Kevin MacLeod (incompetech.com),
 giấy phép **CC BY 4.0**: miễn phí, chỉ cần ghi tên tác giả (dòng chữ nhỏ cuối trang, `musicCredit` trong `config.js`, đừng xóa).
+Muốn bỏ hẳn dòng đó thì phải đổi sang nhạc public domain (CC0), vd kho FreePD lưu trên archive.org/details/freepd.
 
-**Đổi nhạc khác:** bỏ file mp3 vào thư mục `music/`, sửa `music: "music/ten-file.mp3"` trong `config.js`,
-và sửa `musicCredit` cho đúng bài mới (nhạc không cần ghi tên thì để `""`).
+**Đổi nhạc khác:** bỏ file mp3 vào thư mục `music/`, sửa `music: "music/ten-file.mp3"` trong `config.js`.
+Nếu bài mới có giấy phép bắt buộc ghi tên (vd CC BY) thì điền `musicCredit`, dòng đó sẽ hiện nhỏ ở cuối trang.
 Nên dùng file dưới khoảng 3MB. Nhạc miễn phí bản quyền: Pixabay Music, YouTube Audio Library.
 
 Khách có thể bật/tắt toàn bộ âm thanh bằng nút ♪ ở góc phải dưới.
@@ -89,15 +95,15 @@ Tên file ghi luôn vị trí trên trang (số đầu = thứ tự từ trên x
 ```
 images/
 ├── 1-poster-maytinh_DAJ_8593.jpg       Ảnh bìa (máy tính)
-├── 1-poster-dienthoai_DAJ_8647.jpg     Ảnh bìa (điện thoại)
-├── 2-chuong1-giang-duong_DAJ_8414.jpg  Chương I – Giảng đường
-├── 3-chuong2-vong-xoay_DAJ_8301.jpg    Chương II – Vòng xoáy
+├── 1-poster-dienthoai_DAJ_8495.jpg     Ảnh bìa (điện thoại)
+├── 2-chuong1-giang-duong_DAJ_8393.jpg  Chương I – Giảng đường
+├── 3-chuong2-vong-xoay_DAJ_8266.jpg    Chương II – Vòng xoáy
 ├── 4-dem-nguoc_DAJ_8474.jpg            Cạnh đồng hồ đếm ngược
 ├── 5-chuong3-bau-troi_DAJ_8595.jpg     Chương III – Chạm tới bầu trời
 ├── 6-nen-ve-moi_DAJ_8640.jpg           Nền phía sau tấm vé
 ├── 7-ket-phim_DAJ_8605.jpg             Cảnh kết + chữ chạy cuối phim
 ├── anh-xem-truoc-khi-gui-link.jpg      Ảnh hiện khi gửi link qua Zalo/Messenger
-└── hau-truong/                         Dải phim "Hậu trường" (01 → 14)
+└── hau-truong/                         Dải phim "Hậu trường" (01 → 20)
 ```
 
 ## Đổi ảnh

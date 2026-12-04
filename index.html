@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=44" />
 </head>
 <body class="locked">
 
@@ -27,6 +27,8 @@
 
   <!-- ============ MỞ MÀN ============ -->
   <div id="opening" class="opening">
+    <!-- Ảnh chớp nhanh phía sau chữ khi máy chiếu chạy (script.js tự thêm ảnh từ config.js → openingReel) -->
+    <div class="reel" aria-hidden="true"></div>
     <div class="bars"><i></i><i></i></div>
     <!-- Màn chờ: cần khách bấm 1 lần thì trình duyệt mới cho phát âm thanh -->
     <div class="gate" id="gate">
@@ -72,7 +74,7 @@
     <!-- ============ CHƯƠNG I ============ -->
     <section class="scene" id="ch-0">
       <div class="scene-img"><img data-img="chapter1" alt="Hội trường ghế xanh" loading="lazy" /></div>
-      <div class="scene-text left reveal">
+      <div class="scene-text right reveal">
         <p class="chap-label" data-chapter="0" data-field="label"></p>
         <h2 class="chap-title" data-chapter="0" data-field="title"></h2>
         <p class="subtitle" data-chapter="0" data-field="text"></p>
@@ -216,9 +218,9 @@
 
   <audio id="bgm" loop preload="none"></audio>
 
-  <script src="config.js?v=20"></script>
-  <script src="khach-moi.js?v=20"></script>
-  <script src="am-thanh.js?v=20"></script>
-  <script src="script.js?v=20"></script>
+  <script src="config.js?v=44"></script>
+  <script src="khach-moi.js?v=44"></script>
+  <script src="am-thanh.js?v=44"></script>
+  <script src="script.js?v=44"></script>
 </body>
 </html>

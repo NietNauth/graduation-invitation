@@ -330,6 +330,44 @@
   ];
   const RISER_AT = 5000, CURTAIN_AT = 5700;
 
+  // Reel: photos flash behind the text. Loaded while the guest is still on the ▶ screen;
+  // a photo that has not finished loading is simply skipped, so a slow network never stalls it.
+  const reelBox = $(".reel", opening);
+  const reelFrames = reduceMotion ? [] : (C.openingReel || []).map((src) => {
+    const fr = document.createElement("div"), im = new Image();
+    fr.className = "frame";
+    fr.style.backgroundImage = `url("${src}")`;   // blurred fill behind the photo
+    im.alt = ""; im.decoding = "async"; im.src = src;
+    fr.appendChild(im);
+    reelBox.appendChild(fr);
+    return fr;
+  });
+  // Fill the screen when that crops little; otherwise show the whole photo over its blurred copy
+  function fitFrame(fr) {
+    const im = fr.firstChild, box = reelBox.getBoundingClientRect();
+    const a = im.naturalWidth / im.naturalHeight, b = box.width / box.height;
+    fr.classList.toggle("whole", 1 - Math.min(a, b) / Math.max(a, b) > 0.25);
+  }
+  function runReel() {
+    if (!reelFrames.length) return;
+    let t = 200, dt = 260, n = 0, prev = null;
+    while (t < CURTAIN_AT) {
+      setTimeout(() => {
+        const ready = reelFrames.filter((fr) => fr.firstChild.complete && fr.firstChild.naturalWidth);
+        if (!ready.length) return;
+        const fr = ready[n++ % ready.length];
+        fitFrame(fr);
+        if (prev) prev.classList.remove("on");
+        fr.classList.remove("on"); void fr.offsetWidth; fr.classList.add("on"); // restart the flash
+        prev = fr;
+      }, t);
+      t += dt;
+      // quick cuts while the lines appear, then faster and faster with the riser
+      dt = t < RISER_AT - 200 ? Math.max(190, dt * 0.95) : Math.max(60, dt * 0.7);
+    }
+    setTimeout(() => opening.classList.add("reel-peak"), RISER_AT);
+  }
+
   function openCurtain() {
     opening.classList.remove("rolling");
     opening.classList.add("done");
@@ -355,6 +393,7 @@
       $(sel, opening).classList.add("show");
       if (useSfx) SFX[sound]();
     }, at));
+    runReel();
     if (useSfx) setTimeout(() => SFX.riser(0.7), RISER_AT);
     setTimeout(openCurtain, CURTAIN_AT);
   }, { once: true });
