@@ -8,7 +8,8 @@ Trang web tĩnh (HTML/CSS/JS), không cần cài đặt gì.
 |---|---|
 | `config.js` | **Toàn bộ thông tin thiệp.** Chỉ cần sửa file này (tìm chữ `SỬA`) |
 | `index.html` | Trang thiệp |
-| `tao-link.html` | Trang tạo link mời riêng cho từng người (chỉ bạn dùng) |
+| `tao-link.html` | Trang tạo link mời riêng cho từng người (chỉ dùng trên máy, không đưa lên GitHub) |
+| `xuat-anh.html` | Xuất ảnh PNG tấm vé có tên từng khách (chỉ dùng trên máy, không đưa lên GitHub) |
 | `khach-moi.js` | Mã hóa tên khách mời (không cần sửa) |
 | `am-thanh.js` | Tiếng máy chiếu + "boom" lúc mở màn (không cần sửa) |
 | `images/` | Ảnh đã nén cho web (ảnh gốc không bị đụng tới) |
@@ -31,10 +32,13 @@ rồi upload lại. Khi đó gửi link qua Zalo/Messenger sẽ hiện ảnh xem
 
 ## Gửi lời mời
 
-1. Mở `https://link-cua-ban/tao-link.html`
+`tao-link.html` và `xuat-anh.html` nằm trong `.gitignore` nên không bị đưa lên mạng. Mở bằng **Live Server**
+trong VS Code (chuột phải file → *Open with Live Server*), luôn cùng một địa chỉ để trình duyệt nhớ danh sách tên.
+
+1. Mở `tao-link.html` bằng Live Server
 2. Dán danh sách tên, mỗi dòng một người, rồi bấm **Tạo link**
 3. Bấm **Copy khối guests**, mở `config.js` rồi thay **cả đoạn** `guests: [ ... ],` bằng khối vừa copy
-4. Upload lại `config.js`, đợi 1–2 phút rồi tải lại `tao-link.html`. Mỗi người phải hiện ✓ *Đã có trong config.js*
+4. Lưu `config.js`, tải lại `tao-link.html`: mỗi người phải hiện ✓ *Đã có trong config.js*. Rồi commit + push `config.js`
 5. Bấm **Copy tin nhắn** và gửi cho từng người
 
 **Vì sao phải làm bước 3?** Chỉ những tên có trong `guests` mới hiện trên vé. Ai tự sửa `?to=` trong link
@@ -44,6 +48,10 @@ không đọc ra được danh sách khách.
 **Thêm khách sau này:** giữ nguyên các tên cũ trong ô danh sách (trang tự nhớ trên trình duyệt của bạn),
 thêm tên mới, rồi làm lại bước 2 → 4. Khối mới thay thế toàn bộ khối cũ, nên tên nào bị xóa khỏi ô
 danh sách thì link của người đó sẽ không còn hiện tên.
+
+**Gửi kèm ảnh vé:** mở `xuat-anh.html` bằng Live Server, gõ tên khách rồi bấm **Tải ảnh PNG**
+(ảnh dọc 1640px: ảnh nền + tấm vé có tên khách + địa chỉ). Nếu đã nhập danh sách ở `tao-link.html` trên cùng trình duyệt
+thì có thêm nút **Tải tất cả**. Mở file trực tiếp (bấm đúp) sẽ không xuất được, phải qua Live Server.
 
 **Đổi cách gọi một người** (vd "Lan" → "Cô Lan"): đó là một tên mới với một link mới. Link cũ sẽ không hiện tên nữa.
 
@@ -94,13 +102,13 @@ Tên file ghi luôn vị trí trên trang (số đầu = thứ tự từ trên x
 
 ```
 images/
-├── 1-poster-maytinh_DAJ_8593.jpg       Ảnh bìa (máy tính)
+├── 1-poster-maytinh_DAJ_8179.jpg       Ảnh bìa (máy tính)
 ├── 1-poster-dienthoai_DAJ_8495.jpg     Ảnh bìa (điện thoại)
 ├── 2-chuong1-giang-duong_DAJ_8393.jpg  Chương I – Giảng đường
 ├── 3-chuong2-vong-xoay_DAJ_8266.jpg    Chương II – Vòng xoáy
 ├── 4-dem-nguoc_DAJ_8474.jpg            Cạnh đồng hồ đếm ngược
 ├── 5-chuong3-bau-troi_DAJ_8595.jpg     Chương III – Chạm tới bầu trời
-├── 6-nen-ve-moi_DAJ_8640.jpg           Nền phía sau tấm vé
+├── 6-nen-ve-moi_DAJ_8629.jpg           Nền phía sau tấm vé
 ├── 7-ket-phim_DAJ_8605.jpg             Cảnh kết + chữ chạy cuối phim
 ├── anh-xem-truoc-khi-gui-link.jpg      Ảnh hiện khi gửi link qua Zalo/Messenger
 └── hau-truong/                         Dải phim "Hậu trường" (01 → 20)

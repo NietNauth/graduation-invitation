@@ -11,39 +11,40 @@ window.INVITE = {
   graduate: {
     name: "Đỗ Tiến Thuận",
     shortName: "Thuận",
-    major: "Ngành Công nghệ Thông tin",          // SỬA: ngành của bạn
+    major: "Ngành Hệ thống Thông tin",
     school: "Trường Đại học Công nghệ Giao thông Vận tải",
     cohort: "K73"
   },
 
   event: {
     // Giờ Việt Nam. Định dạng: NĂM-THÁNG-NGÀYTgiờ:phút:giây+07:00
-    start: "2026-12-27T08:00:00+07:00",          // SỬA
-    end:   "2026-12-27T11:00:00+07:00",          // SỬA
-    venue: "Hội trường lớn – ĐH Công nghệ GTVT",  // SỬA
-    address: "54 Triều Khúc, Thanh Xuân, Hà Nội", // SỬA nếu lễ ở cơ sở khác
-    mapUrl: "",                                  // để "" sẽ tự tạo từ địa chỉ
+    start: "2026-12-26T09:30:00+07:00",
+    end:   "2026-12-26T12:00:00+07:00",          // giờ kết thúc ước chừng (dùng cho vé + lịch)
+    venue: "Hội trường lớn – ĐH Công nghệ GTVT",
+    address: "54 Triều Khúc, Thanh Xuân, Hà Nội",
+    // Link Google Maps của địa điểm (nút "Chỉ đường" + bản đồ trên trang). Để "" sẽ tự tìm theo địa chỉ.
+    mapUrl: "https://www.google.com/maps/place/Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+C%C3%B4ng+ngh%E1%BB%87+Giao+th%C3%B4ng+V%E1%BA%ADn+t%E1%BA%A3i/@20.9848401,105.7961635,17z/data=!3m1!4b1!4m6!3m5!1s0x3135acc6bdc7f95f:0x58ffc66343a45247!8m2!3d20.9848351!4d105.7987384!16s%2Fg%2F1pznmrlzr",
     dressCode: "",                               // để "" = ẩn mục Dress code
 
-    seat: "Hàng ghế bạn thân"                    // in trên vé mời
+    seat: ""                                     // dòng "Ghế" trên vé; để "" = không in dòng này
   },
 
   // Các "chương" của bộ phim
   chapters: [
     {
-      label: "Chương I",
-      title: "Giảng đường",
-      text: "Bốn năm ngồi ở những hàng ghế này. Có hôm đến sớm, có hôm điểm danh hộ, có hôm ngủ gật — nhưng hôm nào cũng có bạn."
+      label: "CHAPTER I",
+      title: "The Beginning",
+      text: "Mọi hành trình đều bắt đầu từ một ngày bình thường."
     },
     {
-      label: "Chương II",
-      title: "Vòng xoáy",
-      text: "Deadline, đồ án, thi lại, chạy KPI môn học… Có lúc tưởng không ra nổi. Rồi cũng ra."
+      label: "CHAPTER II",
+      title: "The Journey",
+      text: "Bốn năm, thật nhiều câu chuyện và những phiên bản khác nhau của chính mình."
     },
     {
-      label: "Chương III",
-      title: "Chạm tới bầu trời",
-      text: "Và giờ là cảnh cuối. Mình muốn cảnh quay này có bạn."
+      label: "CHAPTER III",
+      title: "The Finale",
+      text: "Một hành trình khép lại. Một chương mới bắt đầu."
     }
   ],
 
@@ -62,13 +63,14 @@ window.INVITE = {
   // Chỉ người có tên trong danh sách này mới hiện tên trên vé; ai tự sửa link thành tên khác chỉ thấy "bạn".
   // KHÔNG gõ tay: mở tao-link.html → Tạo link → Copy khối "guests" → thay cả đoạn guests: [...] dưới đây.
   guests: [
+    "a6kam1w342",
     "15sct1fmuv8",
   ],
 
   // Danh đề cuối phim
   credits: [
     ["Diễn viên chính", "Đỗ Tiến Thuận"],
-    ["Nhiếp ảnh", "Tên thợ ảnh"],                // SỬA
+    ["Nhiếp ảnh", "Nguyễn Hoàng Tuấn aka em David"], // dấu cách trong tên là loại không xuống dòng, để tên không bị ngắt giữa chừng
     ["Bối cảnh", "UTT · 2022 – 2026"],
     ["Khách mời đặc biệt", "{guest}"]            // {guest} = tên người được mời
   ],
@@ -112,13 +114,13 @@ window.INVITE = {
      Số DAJ_xxxx là mã ảnh gốc trong bộ ảnh pre.
      --------------------------------------------------------- */
   images: {
-    poster:       "images/1-poster-maytinh_DAJ_8593.jpg",      // Ảnh bìa lớn (máy tính) — ảnh ngang
+    poster:       "images/1-poster-maytinh_DAJ_8179.jpg",      // Ảnh bìa lớn (máy tính) — ảnh ngang
     posterMobile: "images/1-poster-dienthoai_DAJ_8495.jpg",    // Ảnh bìa lớn (điện thoại) — ảnh dọc
     chapter1:     "images/2-chuong1-giang-duong_DAJ_8393.jpg", // Chương I — Giảng đường
     chapter2:     "images/3-chuong2-vong-xoay_DAJ_8266.jpg",   // Chương II — Vòng xoáy
     countdown:    "images/4-dem-nguoc_DAJ_8474.jpg",           // Cạnh đồng hồ đếm ngược — ảnh dọc
     chapter3:     "images/5-chuong3-bau-troi_DAJ_8595.jpg",    // Chương III — Chạm tới bầu trời
-    ticket:       "images/6-nen-ve-moi_DAJ_8640.jpg",          // Nền mờ phía sau tấm vé
+    ticket:       "images/6-nen-ve-moi_DAJ_8629.jpg",          // Nền mờ phía sau tấm vé
     ending:       "images/7-ket-phim_DAJ_8605.jpg"             // Cảnh kết, chữ chạy cuối phim
     // Ảnh hiện khi gửi link qua Zalo/Messenger: images/anh-xem-truoc-khi-gui-link.jpg (khai báo trong index.html)
   },

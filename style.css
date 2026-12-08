@@ -210,6 +210,22 @@ a { color: inherit; }
 .scroll-cue { display: block; margin: 1.4rem auto 0; width: 1px; height: 48px; background: var(--line); position: relative; overflow: hidden; }
 .scroll-cue span { position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--ivory); animation: drip 2s infinite; }
 @keyframes drip { to { top: 100%; } }
+/* screens wider than phones: text on the left (darkened), so the title doesn't cover the face in the middle of the photo */
+@media (min-width: 701px) {
+  .poster { text-align: left; align-items: flex-start; padding-inline: clamp(2rem, 6vw, 7rem); }
+  .poster::after {
+    background: linear-gradient(90deg, rgba(10, 10, 11, .82) 0%, rgba(10, 10, 11, .5) 30%, transparent 55%),
+                linear-gradient(180deg, transparent 55%, rgba(10, 10, 11, .9) 100%);
+  }
+  .poster-content { margin-top: auto; }
+  .poster .film-title { width: min-content; font-size: clamp(4rem, 8.5vw, 10rem); line-height: .92; }
+  .poster .tagline { max-width: 16em; text-wrap: balance; }
+  .poster .billing { margin-left: 0; max-width: 34rem; }
+}
+/* tall tablets: photo is cropped at the sides → slide it so the person sits right of the text */
+@media (min-width: 701px) and (orientation: portrait) {
+  .poster .bg img { object-position: 22% 50%; }
+}
 
 /* ---------- Scenes ---------- */
 .scene {
@@ -266,6 +282,25 @@ a { color: inherit; }
 }
 .scene-img.dim::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(10, 10, 11, .55), rgba(10, 10, 11, .92) 70%); }
 .ticket-wrap { width: min(760px, 100%); }
+/* wide screens: photo on the left (visible, fading into black), ticket on the right — the ticket no longer hides the photo */
+@media (min-width: 1100px) {
+  .ticket-section { justify-items: end; padding-inline: clamp(2rem, 5vw, 6rem); background: var(--black); }
+  .ticket-section .scene-img.dim { right: auto; width: 58%; }
+  .ticket-section .scene-img.dim img { object-position: 48% 50%; }
+  .ticket-section .scene-img.dim::after {
+    background: linear-gradient(90deg, rgba(10, 10, 11, .1) 0%, rgba(10, 10, 11, .25) 50%, var(--black) 100%),
+                linear-gradient(0deg, rgba(10, 10, 11, .55) 0%, transparent 35%);
+  }
+  .ticket-wrap { width: min(760px, 52vw); }
+}
+/* phones / tablets: photo on its own on top, ticket underneath (same as the chapters) — nothing covers the photo */
+@media (max-width: 1099px) {
+  .ticket-section { display: block; min-height: 0; padding-top: 0; background: var(--black); }
+  .ticket-section .scene-img.dim { position: relative; inset: auto; z-index: 0; margin: 0 -1.25rem; height: min(62svh, 120vw); overflow: hidden; border-top: 5vh solid #000; }
+  .ticket-section .scene-img.dim img { object-position: 48% 50%; }
+  .ticket-section .scene-img.dim::after { background: linear-gradient(0deg, var(--black) 0%, transparent 35%); }
+  .ticket-section .ticket-wrap { position: relative; z-index: 1; margin: -2.5rem auto 0; }
+}
 
 .ticket {
   --notch: 16px;
@@ -388,7 +423,7 @@ a { color: inherit; }
 .credits-roll .c-title { font-family: var(--display); font-size: 2.6rem; letter-spacing: .05em; margin-bottom: 4rem; }
 .credits-roll dl { margin-bottom: 2.6rem; }
 .credits-roll dt { font-size: .68rem; letter-spacing: .35em; text-transform: uppercase; color: var(--muted); }
-.credits-roll dd { font-family: var(--serif); font-style: italic; font-size: 1.5rem; margin-top: .2rem; }
+.credits-roll dd { font-family: var(--serif); font-style: italic; font-size: 1.5rem; margin-top: .2rem; text-wrap: balance; }
 .credits-roll .c-guest dd { color: var(--red-glow); }
 .credits-roll .c-end { margin-top: 5rem; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
 

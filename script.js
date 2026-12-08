@@ -136,8 +136,13 @@
   /* ---------- Map ---------- */
   const q = encodeURIComponent(C.event.address || C.event.venue);
   $("#mapLink").href = C.event.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
-  $("#mapFrame").src = `https://www.google.com/maps?q=${q}&output=embed`;
+  // embedded map: pin the exact spot from the Google Maps link (…!3d<lat>!4d<lng>) when there is one
+  const pin = (C.event.mapUrl || "").match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/);
+  $("#mapFrame").src = pin
+    ? `https://www.google.com/maps?q=${pin[1]},${pin[2]}&z=17&output=embed`
+    : `https://www.google.com/maps?q=${q}&output=embed`;
   if (!C.event.dressCode) $("#dressBlock").remove();
+  if (!C.event.seat) $('.t-grid [data-bind="event.seat"]').parentElement.remove(); // không in dòng "Ghế" trên vé
 
   /* ---------- Gallery: endless auto-scrolling filmstrip ---------- */
   const strip = $("#filmstrip");
