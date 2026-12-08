@@ -119,7 +119,7 @@ window.INVITE = {
     chapter1:     "images/2-chuong1-giang-duong_DAJ_8393.jpg", // Chương I — Giảng đường
     chapter2:     "images/3-chuong2-vong-xoay_DAJ_8266.jpg",   // Chương II — Vòng xoáy
     countdown:    "images/4-dem-nguoc_DAJ_8474.jpg",           // Cạnh đồng hồ đếm ngược — ảnh dọc
-    chapter3:     "images/5-chuong3-bau-troi_DAJ_8595.jpg",    // Chương III — Chạm tới bầu trời
+    chapter3:     "images/5-chuong3-bau-troi_DAJ_8586.jpg",    // Chương III — Chạm tới bầu trời
     ticket:       "images/6-nen-ve-moi_DAJ_8629.jpg",          // Nền mờ phía sau tấm vé
     ending:       "images/7-ket-phim_DAJ_8605.jpg"             // Cảnh kết, chữ chạy cuối phim
     // Ảnh hiện khi gửi link qua Zalo/Messenger: images/anh-xem-truoc-khi-gui-link.jpg (khai báo trong index.html)
