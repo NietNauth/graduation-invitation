@@ -26,6 +26,12 @@ body {
 }
 body.locked { overflow: hidden; height: 100svh; }
 img { display: block; max-width: 100%; }
+html.wait body { visibility: hidden; }
+
+/* ---------- Trang lỗi (link không có tên hoặc tên không có trong danh sách khách) ---------- */
+body.notfound { min-height: 100svh; display: grid; place-items: center; padding: 2rem; text-align: center; }
+.e404 { color: var(--muted); font-size: .95rem; }
+.e404-code { font-family: var(--display); font-size: clamp(5rem, 18vw, 9rem); line-height: 1; color: var(--ivory); letter-spacing: .04em; margin-bottom: .6rem; }
 [hidden] { display: none !important; }
 a { color: inherit; }
 

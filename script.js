@@ -10,8 +10,19 @@
   const asked = GuestKey.clean(params.get("to"));
   const allowed = new Set(C.guests || []);
   const rawGuest = asked && allowed.has(GuestKey.key(asked)) ? asked : "";
-  const guest = rawGuest || "bạn";
-  if (rawGuest) document.title = `Vé mời cho ${rawGuest} — ${C.film.title}`;
+  // Không có ?to= hoặc tên không nằm trong danh sách khách → hiện trang lỗi 404, không hiện thiệp
+  if (!rawGuest) {
+    document.title = "404 — Không tìm thấy trang";
+    document.body.className = "notfound";
+    document.body.innerHTML =
+      '<main class="e404"><p class="e404-code">404</p>' +
+      "<p>Trang này không tồn tại hoặc đường link không đúng.</p></main>";
+    document.documentElement.classList.remove("wait");
+    return;
+  }
+  const guest = rawGuest;
+  document.title = `Vé mời cho ${rawGuest} — ${C.film.title}`;
+  document.documentElement.classList.remove("wait");
 
   /* ---------- Fill text ---------- */
   $$("[data-bind]").forEach((el) => { el.textContent = get(el.dataset.bind) ?? ""; });

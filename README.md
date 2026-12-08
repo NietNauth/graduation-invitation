@@ -16,9 +16,10 @@ Trang web tĩnh (HTML/CSS/JS), không cần cài đặt gì.
 
 ## Xem thử trên máy
 
-Mở `index.html` bằng trình duyệt. Thêm `?to=Tên` vào cuối địa chỉ để xem vé của một người,
-ví dụ `index.html?to=Minh Anh`. Tên phải có trong danh sách `guests` của `config.js`,
-nếu không vé chỉ hiện "bạn" (xem mục **Gửi lời mời**).
+Mở `index.html` bằng Live Server rồi thêm `?to=Tên` vào cuối địa chỉ, ví dụ `index.html?to=Minh Anh`.
+Tên phải có trong danh sách `guests` của `config.js` (xem mục **Gửi lời mời**).
+Mở trang **không có** `?to=`, hoặc tên không có trong danh sách, sẽ chỉ thấy trang lỗi **404**: người không được mời không xem được thiệp.
+(Đây chỉ là chặn trên giao diện; ai rành kỹ thuật vẫn đọc được mã nguồn trang.)
 
 ## Đưa lên mạng (miễn phí, khoảng 2 phút)
 
