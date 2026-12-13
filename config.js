@@ -64,7 +64,7 @@ window.INVITE = {
   // KHÔNG gõ tay: mở tao-link.html → Tạo link → Copy khối "guests" → thay cả đoạn guests: [...] dưới đây.
   guests: [
     "15sct1fmuv8",
-    "a6kam1w342",
+    "1tglutmvpq0",
     "njhbzrcs4v",
     "1jn2wa7kjkr",
     "87wi2s2w8t",
