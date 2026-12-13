@@ -63,9 +63,22 @@ window.INVITE = {
   // Chỉ người có tên trong danh sách này mới hiện tên trên vé; ai tự sửa link thành tên khác chỉ thấy "bạn".
   // KHÔNG gõ tay: mở tao-link.html → Tạo link → Copy khối "guests" → thay cả đoạn guests: [...] dưới đây.
   guests: [
-    "a6kam1w342",
     "15sct1fmuv8",
+    "a6kam1w342",
     "njhbzrcs4v",
+    "1jn2wa7kjkr",
+    "87wi2s2w8t",
+    "yxct33txou",
+    "uri6uytvpa",
+    "h7vrkmdbwj",
+    "4z9vfq6oj3",
+    "1vl83pmhdu7",
+    "xzjc0zjm1z",
+    "ft3iwesas3",
+    "26jj493lmmq",
+    "nhmwttxnxk",
+    "b19h1q62b1",
+    "inlnohs59t",
   ],
 
   // Danh đề cuối phim
