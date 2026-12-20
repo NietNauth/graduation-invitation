@@ -279,11 +279,15 @@
   if (C.music) { bgm.src = C.music; bgm.volume = 0; }
 
   // Must run inside the ▶ click: iPhones only let audio play later if it was started by a tap.
+  // Gọi play() rồi pause() NGAY trong cùng cú bấm: đủ để iPhone cho phép phát sau này, mà không kêu tiếng nào.
+  // (Cách cũ đợi nhạc tải xong mới pause → trên mạng chậm/iPhone nhạc lọt ra ngay lúc bấm ▶.)
+  // Nhạc giữ ở trạng thái tắt tiếng cho tới khi setMusic(true) bật nó lên ở phần "Hậu trường".
   function unlockMusic() {
     if (!C.music) return;
     bgm.muted = true;
-    bgm.play().then(() => { if (!musicWanted) bgm.pause(); bgm.muted = false; })
-              .catch(() => { bgm.muted = false; });
+    const p = bgm.play();
+    bgm.pause();
+    if (p && p.catch) p.catch(() => {}); // play() bị pause() cắt ngang → báo lỗi AbortError, bỏ qua
   }
 
   // Fade music in (on = true) or fade it out and pause (on = false).
