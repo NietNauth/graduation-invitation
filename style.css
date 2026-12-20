@@ -213,9 +213,22 @@ a { color: inherit; }
   font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
   border-top: 1px solid var(--line); padding-top: .9rem;
 }
-.scroll-cue { display: block; margin: 1.4rem auto 0; width: 1px; height: 48px; background: var(--line); position: relative; overflow: hidden; }
-.scroll-cue span { position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--ivory); animation: drip 2s infinite; }
-@keyframes drip { to { top: 100%; } }
+/* "Kéo xuống để xem tiếp" + mũi tên nhún, tự mờ đi khi khách bắt đầu cuộn (script.js thêm class .gone) */
+.scroll-cue {
+  display: flex; flex-direction: column; align-items: center; gap: .55rem; align-self: center;
+  margin: 1.6rem auto 0; text-decoration: none;
+  font-size: .68rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--ivory);
+  transition: opacity .5s;
+}
+.scroll-cue .sc-arrow {
+  width: 14px; height: 14px; border-right: 2px solid var(--red-glow); border-bottom: 2px solid var(--red-glow);
+  transform: rotate(45deg); animation: cueBounce 1.6s ease-in-out infinite;
+}
+@keyframes cueBounce {
+  0%, 100% { transform: translateY(0) rotate(45deg); opacity: .55; }
+  50% { transform: translateY(9px) rotate(45deg); opacity: 1; }
+}
+.scroll-cue.gone { opacity: 0; pointer-events: none; }
 /* screens wider than phones: text on the left (darkened), so the title doesn't cover the face in the middle of the photo */
 @media (min-width: 701px) {
   .poster { text-align: left; align-items: flex-start; padding-inline: clamp(2rem, 6vw, 7rem); }
@@ -461,7 +474,7 @@ footer { text-align: center; padding: 5rem 1.5rem 6rem; }
   .poster-content { order: 2; margin-top: auto; }
   .poster-billing { order: 3; margin-top: 1.6rem; }
   .poster .kicker { order: 1; }
-  .scroll-cue { display: none; }
+  .scroll-cue { order: 4; margin-top: 1.4rem; }
 
   /* mobile: picture on top, subtitles underneath on black */
   .scene { min-height: 0; display: block; border: 0; padding: 0 1.4rem 4.5rem; background: var(--black); }

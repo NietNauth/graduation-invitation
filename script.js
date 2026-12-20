@@ -413,4 +413,8 @@
     if (useSfx) setTimeout(() => SFX.riser(0.7), RISER_AT);
     setTimeout(openCurtain, CURTAIN_AT);
   }, { once: true });
+
+  /* ---------- Gợi ý "kéo xuống" mờ đi khi khách đã cuộn ---------- */
+  const cue = $(".scroll-cue");
+  if (cue) addEventListener("scroll", () => cue.classList.toggle("gone", scrollY > 80), { passive: true });
 })();
