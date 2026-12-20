@@ -9,14 +9,35 @@
    SFX.boom()           tiếng "boom" trầm kiểu trailer
    ========================================================= */
 window.SFX = (() => {
-  let ctx = null, master = null, reverb = null;
+  let ctx = null, master = null, reverb = null, silent = null;
+
+  /* iPhone gạt chế độ im lặng thì iOS tắt tiếng Web Audio (dù âm lượng vẫn to).
+     - iOS 17+: báo cho iOS biết trang đang "phát nhạc" → bỏ qua công tắc im lặng.
+     - iOS cũ: phát kèm một đoạn âm thanh câm bằng thẻ <audio> trong lúc intro, iOS sẽ chuyển sang chế độ phát nhạc. */
+  function iosPlaybackMode() {
+    try {
+      if (navigator.audioSession) { navigator.audioSession.type = "playback"; return; }
+      const rate = 8000, n = rate / 2, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+      const str = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+      str(0, "RIFF"); v.setUint32(4, 36 + n, true); str(8, "WAVE"); str(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+      str(36, "data"); v.setUint32(40, n, true);
+      for (let i = 0; i < n; i++) v.setUint8(44 + i, 128); // 8-bit silence
+      silent = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+      silent.loop = true; silent.setAttribute("playsinline", "");
+      silent.play().catch(() => {});
+    } catch (e) { /* không sao, chỉ là không lách được chế độ im lặng */ }
+  }
+  function release() { if (silent) { silent.pause(); silent = null; } }
 
   function init() {
     if (ctx) return true;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
+    iosPlaybackMode();
     ctx = new AC();
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state !== "running") ctx.resume();
 
     const comp = ctx.createDynamicsCompressor(); // keep peaks from clipping on phone speakers
     comp.threshold.value = -8; comp.ratio.value = 12; comp.knee.value = 4; comp.attack.value = 0.002; comp.release.value = 0.25;
@@ -217,6 +238,7 @@ window.SFX = (() => {
     n.connect(lp).connect(ng);
     ng.connect(master); ng.connect(reverb);
     n.start(t); n.stop(t + 1.2);
+    setTimeout(release, 4000); // intro xong, tắt đoạn âm thanh câm
   }
 
   function setMuted(m) {

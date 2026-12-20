@@ -95,7 +95,8 @@ Nếu bài mới có giấy phép bắt buộc ghi tên (vd CC BY) thì điền 
 Nên dùng file dưới khoảng 3MB. Nhạc miễn phí bản quyền: Pixabay Music, YouTube Audio Library.
 
 Khách có thể bật/tắt toàn bộ âm thanh bằng nút ♪ ở góc phải dưới.
-Trên iPhone, nếu đang gạt sang chế độ im lặng thì sẽ không có tiếng (trang vẫn xem bình thường).
+Trên iPhone, trang tự lách chế độ im lặng (công tắc bên hông) để intro vẫn có tiếng. Nếu vẫn không nghe thấy:
+kiểm tra âm lượng **media** của máy (không phải chuông), hoặc mở link bằng Safari/Chrome thay vì trình duyệt trong Zalo/Messenger.
 
 ## Ảnh nào nằm ở đâu
 
